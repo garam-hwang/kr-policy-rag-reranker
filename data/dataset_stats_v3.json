@@ -1,0 +1,75 @@
+{
+  "n_docs": 100,
+  "n_questions": 90,
+  "n_questions_existing60": 60,
+  "n_questions_colloquial30": 30,
+  "seed": 20261230,
+  "synthetic": true,
+  "subsets": {
+    "existing60": {
+      "n": 60,
+      "style": {
+        "attribute": 38,
+        "direct": 9,
+        "situational": 13
+      },
+      "difficulty": {
+        "easy": 5,
+        "hard": 33,
+        "medium": 22
+      },
+      "categories": {
+        "교육·장학": 12,
+        "생활·복지": 12,
+        "주거": 12,
+        "창업": 12,
+        "취업·일자리": 12
+      }
+    },
+    "colloquial30": {
+      "n": 30,
+      "style": {
+        "paraphrase_colloquial": 30
+      },
+      "difficulty": {
+        "easy": 2,
+        "hard": 13,
+        "medium": 15
+      },
+      "categories": {
+        "교육·장학": 6,
+        "생활·복지": 6,
+        "주거": 6,
+        "창업": 6,
+        "취업·일자리": 6
+      }
+    }
+  },
+  "style_all90": {
+    "attribute": 38,
+    "direct": 9,
+    "paraphrase_colloquial": 30,
+    "situational": 13
+  },
+  "difficulty_all90": {
+    "easy": 7,
+    "hard": 46,
+    "medium": 37
+  },
+  "categories_all90": {
+    "교육·장학": 18,
+    "생활·복지": 18,
+    "주거": 18,
+    "창업": 18,
+    "취업·일자리": 18
+  },
+  "gold_docs_distinct": 90,
+  "gold_docs_cover_all_corpus": false,
+  "evidence_assert_all_in_gold_body": true,
+  "avg_question_chars": {
+    "existing60": 50.4,
+    "colloquial30": 69.7
+  },
+  "sha256_eval_questions_v3": "edcbe4a7c1812fb357a4d52c6461d33271c9421731ac326aa7f174bb65b80652",
+  "sha256_existing60": "8cc3972befd5f5b9621c5e1cf6a9ad4ae08b8c337365eb9cfef4f16362467c80"
+}

@@ -1,0 +1,1926 @@
+{
+  "meta": {
+    "note": "합성 평가셋(90문항) 예시. baseline=kure_v1, proposed=kure_v1_rerank (KURE-v1 Top-20 → KURE-Reranker-nano fp32).",
+    "n_fixed_by_reranker": 12,
+    "n_regressed_by_reranker": 0,
+    "n_both_wrong": 1,
+    "n_candidate_misses_of_kure_v1_top20": 0
+  },
+  "fixed_by_reranker": [
+    {
+      "qid": "Q-05",
+      "style": "attribute",
+      "difficulty": "hard",
+      "category": "주거",
+      "question": "전세보증금반환보증 보험료를 지원해 주는데 전세보증금이 2억 원 이하인 곳은 어디인가요? 지원 금액도 알려주세요.",
+      "gold_doc_id": "H-08",
+      "gold_title": "2027년 인천시 전세보증금반환보증 보험료 지원",
+      "evidence": "전세보증금 2억원 이하",
+      "answer": "인천광역시입니다. 인천시는 전세보증금 2억 원 이하 무주택 청년(19~39세, 연소득 5천만 원 이하)에게 보험료를 최대 20만 원까지 지원합니다.",
+      "baseline": {
+        "system": "kure_v1",
+        "gold_rank": 2,
+        "top3": [
+          {
+            "doc_id": "H-05",
+            "title": "2027년 서울 전세보증금반환보증 보험료 지원",
+            "score": 0.7389,
+            "is_gold": false
+          },
+          {
+            "doc_id": "H-08",
+            "title": "2027년 인천시 전세보증금반환보증 보험료 지원",
+            "score": 0.7123,
+            "is_gold": true
+          },
+          {
+            "doc_id": "H-06",
+            "title": "2027년 경기도 전세보증금반환보증 보험료 지원",
+            "score": 0.705,
+            "is_gold": false
+          }
+        ]
+      },
+      "proposed": {
+        "system": "kure_v1_rerank",
+        "gold_rank": 1,
+        "top3": [
+          {
+            "doc_id": "H-08",
+            "title": "2027년 인천시 전세보증금반환보증 보험료 지원",
+            "score": 7.8062,
+            "is_gold": true
+          },
+          {
+            "doc_id": "H-07",
+            "title": "2027년 부천시 전세보증금반환보증 보험료 지원",
+            "score": 7.7147,
+            "is_gold": false
+          },
+          {
+            "doc_id": "H-05",
+            "title": "2027년 서울 전세보증금반환보증 보험료 지원",
+            "score": 5.1765,
+            "is_gold": false
+          }
+        ]
+      }
+    },
+    {
+      "qid": "Q-08",
+      "style": "attribute",
+      "difficulty": "hard",
+      "category": "주거",
+      "question": "전세자금 대출 이자 지원을 받는데 대출한도가 5천만 원, 이자율이 연 1.5%인 지역은 어디인가요?",
+      "gold_doc_id": "H-11",
+      "gold_title": "2027년 대전시 청년 전세자금 대출이자 지원",
+      "evidence": "연 1.5%",
+      "answer": "대전광역시입니다. 대출한도 5천만 원 이내에 대해 이자 연 1.5%를 최대 4년간 지원합니다(19~39세, 연소득 5천만 원 이하).",
+      "baseline": {
+        "system": "kure_v1",
+        "gold_rank": 4,
+        "top3": [
+          {
+            "doc_id": "H-12",
+            "title": "2027년 부산시 청년 전세자금 대출이자 지원",
+            "score": 0.6391,
+            "is_gold": false
+          },
+          {
+            "doc_id": "H-09",
+            "title": "2027년 서울시 청년 전세자금 대출이자 지원",
+            "score": 0.6351,
+            "is_gold": false
+          },
+          {
+            "doc_id": "H-10",
+            "title": "2027년 경기도 청년 전세자금 대출이자 지원",
+            "score": 0.627,
+            "is_gold": false
+          }
+        ]
+      },
+      "proposed": {
+        "system": "kure_v1_rerank",
+        "gold_rank": 1,
+        "top3": [
+          {
+            "doc_id": "H-11",
+            "title": "2027년 대전시 청년 전세자금 대출이자 지원",
+            "score": 8.0079,
+            "is_gold": true
+          },
+          {
+            "doc_id": "H-09",
+            "title": "2027년 서울시 청년 전세자금 대출이자 지원",
+            "score": 4.8555,
+            "is_gold": false
+          },
+          {
+            "doc_id": "H-12",
+            "title": "2027년 부산시 청년 전세자금 대출이자 지원",
+            "score": 4.0453,
+            "is_gold": false
+          }
+        ]
+      }
+    },
+    {
+      "qid": "Q-09",
+      "style": "attribute",
+      "difficulty": "hard",
+      "category": "주거",
+      "question": "전세자금 대출이자 지원 중에서 대출 기간을 3년까지만 지원하는 곳은 어디인가요?",
+      "gold_doc_id": "H-10",
+      "gold_title": "2027년 경기도 청년 전세자금 대출이자 지원",
+      "evidence": "최대 3년",
+      "answer": "경기도입니다. 경기도는 대출한도 1억 원, 이자 연 2%를 최대 3년간 지원합니다(연소득 6천만 원 이하).",
+      "baseline": {
+        "system": "kure_v1",
+        "gold_rank": 2,
+        "top3": [
+          {
+            "doc_id": "H-09",
+            "title": "2027년 서울시 청년 전세자금 대출이자 지원",
+            "score": 0.6717,
+            "is_gold": false
+          },
+          {
+            "doc_id": "H-10",
+            "title": "2027년 경기도 청년 전세자금 대출이자 지원",
+            "score": 0.667,
+            "is_gold": true
+          },
+          {
+            "doc_id": "H-12",
+            "title": "2027년 부산시 청년 전세자금 대출이자 지원",
+            "score": 0.6651,
+            "is_gold": false
+          }
+        ]
+      },
+      "proposed": {
+        "system": "kure_v1_rerank",
+        "gold_rank": 1,
+        "top3": [
+          {
+            "doc_id": "H-10",
+            "title": "2027년 경기도 청년 전세자금 대출이자 지원",
+            "score": 5.8586,
+            "is_gold": true
+          },
+          {
+            "doc_id": "H-09",
+            "title": "2027년 서울시 청년 전세자금 대출이자 지원",
+            "score": 3.0711,
+            "is_gold": false
+          },
+          {
+            "doc_id": "H-11",
+            "title": "2027년 대전시 청년 전세자금 대출이자 지원",
+            "score": 3.031,
+            "is_gold": false
+          }
+        ]
+      }
+    },
+    {
+      "qid": "Q-10",
+      "style": "attribute",
+      "difficulty": "hard",
+      "category": "주거",
+      "question": "청년 매입임대주택 중 시세의 50%로 공급하는 곳이 두 군데인데, 소득 기준이 120% 이하인 곳은 어디인가요?",
+      "gold_doc_id": "H-14",
+      "gold_title": "2027년 경기 청년 매입임대주택 입주자 모집",
+      "evidence": "시세의 50%",
+      "answer": "경기도입니다. 경기도는 도시근로자 월평균소득 120% 이하 가구를 대상으로 시세의 50% 수준(보증금 300만~1,200만 원, 월 12만~28만 원)으로 공급합니다.",
+      "baseline": {
+        "system": "kure_v1",
+        "gold_rank": 3,
+        "top3": [
+          {
+            "doc_id": "H-13",
+            "title": "2027년 서울 청년 매입임대주택 입주자 모집",
+            "score": 0.6085,
+            "is_gold": false
+          },
+          {
+            "doc_id": "H-16",
+            "title": "2027년 인천 청년 매입임대주택 입주자 모집",
+            "score": 0.5861,
+            "is_gold": false
+          },
+          {
+            "doc_id": "H-14",
+            "title": "2027년 경기 청년 매입임대주택 입주자 모집",
+            "score": 0.5822,
+            "is_gold": true
+          }
+        ]
+      },
+      "proposed": {
+        "system": "kure_v1_rerank",
+        "gold_rank": 1,
+        "top3": [
+          {
+            "doc_id": "H-14",
+            "title": "2027년 경기 청년 매입임대주택 입주자 모집",
+            "score": 5.0447,
+            "is_gold": true
+          },
+          {
+            "doc_id": "H-15",
+            "title": "2027년 부천시 청년 매입임대주택 입주자 모집",
+            "score": 3.8569,
+            "is_gold": false
+          },
+          {
+            "doc_id": "H-16",
+            "title": "2027년 인천 청년 매입임대주택 입주자 모집",
+            "score": 2.7825,
+            "is_gold": false
+          }
+        ]
+      }
+    },
+    {
+      "qid": "Q-14",
+      "style": "attribute",
+      "difficulty": "hard",
+      "category": "취업·일자리",
+      "question": "면접 교통비를 1회 5만 원, 연 최대 6회까지 주는데 다른 시·도 기업 면접만 해당되는 곳은 어디예요?",
+      "gold_doc_id": "J-04",
+      "gold_title": "2027년 인천시 청년 면접 교통비 지원",
+      "evidence": "연 최대 6회",
+      "answer": "인천광역시입니다. 19~34세 구직 청년에게 1회 5만 원, 연 최대 6회(최대 30만 원)까지 지원하며 인천 외 다른 시·도 기업 면접만 해당됩니다.",
+      "baseline": {
+        "system": "kure_v1",
+        "gold_rank": 4,
+        "top3": [
+          {
+            "doc_id": "J-01",
+            "title": "2027년 서울 청년 면접 교통비 지원",
+            "score": 0.6672,
+            "is_gold": false
+          },
+          {
+            "doc_id": "J-03",
+            "title": "2027년 경기도 청년 면접 교통비 지원",
+            "score": 0.6619,
+            "is_gold": false
+          },
+          {
+            "doc_id": "J-02",
+            "title": "2027년 부천시 청년 면접 교통비 지원",
+            "score": 0.6541,
+            "is_gold": false
+          }
+        ]
+      },
+      "proposed": {
+        "system": "kure_v1_rerank",
+        "gold_rank": 1,
+        "top3": [
+          {
+            "doc_id": "J-04",
+            "title": "2027년 인천시 청년 면접 교통비 지원",
+            "score": 8.6803,
+            "is_gold": true
+          },
+          {
+            "doc_id": "J-01",
+            "title": "2027년 서울 청년 면접 교통비 지원",
+            "score": 7.9247,
+            "is_gold": false
+          },
+          {
+            "doc_id": "J-03",
+            "title": "2027년 경기도 청년 면접 교통비 지원",
+            "score": 6.4359,
+            "is_gold": false
+          }
+        ]
+      }
+    },
+    {
+      "qid": "Q-16",
+      "style": "attribute",
+      "difficulty": "hard",
+      "category": "취업·일자리",
+      "question": "청년 취업성공수당 중에 3개월 근속 시 40만 원, 6개월 근속 시 40만 원을 주는 지역은 어디인가요?",
+      "gold_doc_id": "J-06",
+      "gold_title": "2027년 경기도 청년 취업성공수당",
+      "evidence": "3개월 근속 시 40만원",
+      "answer": "경기도입니다. 경기도는 3개월 근속 시 40만 원, 6개월 근속 시 40만 원으로 합계 총 80만 원을 지급합니다(19~39세, 중위소득 120% 이하, 주 35시간 이상).",
+      "baseline": {
+        "system": "kure_v1",
+        "gold_rank": 3,
+        "top3": [
+          {
+            "doc_id": "J-07",
+            "title": "2027년 부산시 청년 취업성공수당",
+            "score": 0.6828,
+            "is_gold": false
+          },
+          {
+            "doc_id": "J-05",
+            "title": "2027년 서울 청년 취업성공수당",
+            "score": 0.6699,
+            "is_gold": false
+          },
+          {
+            "doc_id": "J-06",
+            "title": "2027년 경기도 청년 취업성공수당",
+            "score": 0.6666,
+            "is_gold": true
+          }
+        ]
+      },
+      "proposed": {
+        "system": "kure_v1_rerank",
+        "gold_rank": 1,
+        "top3": [
+          {
+            "doc_id": "J-06",
+            "title": "2027년 경기도 청년 취업성공수당",
+            "score": 7.3422,
+            "is_gold": true
+          },
+          {
+            "doc_id": "J-05",
+            "title": "2027년 서울 청년 취업성공수당",
+            "score": 4.1239,
+            "is_gold": false
+          },
+          {
+            "doc_id": "J-07",
+            "title": "2027년 부산시 청년 취업성공수당",
+            "score": 3.0713,
+            "is_gold": false
+          }
+        ]
+      }
+    },
+    {
+      "qid": "Q-17",
+      "style": "attribute",
+      "difficulty": "hard",
+      "category": "취업·일자리",
+      "question": "취업성공수당을 받으려면 주 20시간 이상 일하면 되고, 6개월에 50만 원, 12개월에 100만 원을 주는 곳은 어디인가요?",
+      "gold_doc_id": "J-08",
+      "gold_title": "2027년 전북 청년 취업성공수당",
+      "evidence": "주 20시간 이상",
+      "answer": "전북특별자치도입니다. 18~39세 청년에게 6개월 근속 시 50만 원, 12개월 근속 시 100만 원(합계 총 150만 원)을 지급하며 주 20시간 이상 근로해야 합니다.",
+      "baseline": {
+        "system": "kure_v1",
+        "gold_rank": 4,
+        "top3": [
+          {
+            "doc_id": "J-05",
+            "title": "2027년 서울 청년 취업성공수당",
+            "score": 0.6357,
+            "is_gold": false
+          },
+          {
+            "doc_id": "J-07",
+            "title": "2027년 부산시 청년 취업성공수당",
+            "score": 0.6232,
+            "is_gold": false
+          },
+          {
+            "doc_id": "J-06",
+            "title": "2027년 경기도 청년 취업성공수당",
+            "score": 0.6131,
+            "is_gold": false
+          }
+        ]
+      },
+      "proposed": {
+        "system": "kure_v1_rerank",
+        "gold_rank": 1,
+        "top3": [
+          {
+            "doc_id": "J-08",
+            "title": "2027년 전북 청년 취업성공수당",
+            "score": 7.1365,
+            "is_gold": true
+          },
+          {
+            "doc_id": "J-05",
+            "title": "2027년 서울 청년 취업성공수당",
+            "score": 3.9896,
+            "is_gold": false
+          },
+          {
+            "doc_id": "J-07",
+            "title": "2027년 부산시 청년 취업성공수당",
+            "score": 2.2253,
+            "is_gold": false
+          }
+        ]
+      }
+    },
+    {
+      "qid": "Q-19",
+      "style": "attribute",
+      "difficulty": "hard",
+      "category": "취업·일자리",
+      "question": "청년 인턴십 중에 3개월 과정이고 월 200만 원을 주는데 대상이 19~39세인 곳은 어디인가요?",
+      "gold_doc_id": "J-10",
+      "gold_title": "2027년 경기 청년 일자리 인턴",
+      "evidence": "주 35시간",
+      "answer": "경기도입니다. 경기 청년 일자리 인턴은 19~39세 미취업 청년을 대상으로 3개월 과정, 주 35시간 근무, 월 200만 원을 지급합니다.",
+      "baseline": {
+        "system": "kure_v1",
+        "gold_rank": 3,
+        "top3": [
+          {
+            "doc_id": "J-09",
+            "title": "2027년 서울 청년 일경험 인턴십",
+            "score": 0.6648,
+            "is_gold": false
+          },
+          {
+            "doc_id": "J-12",
+            "title": "2027년 대전시 청년 인턴십",
+            "score": 0.6447,
+            "is_gold": false
+          },
+          {
+            "doc_id": "J-10",
+            "title": "2027년 경기 청년 일자리 인턴",
+            "score": 0.6283,
+            "is_gold": true
+          }
+        ]
+      },
+      "proposed": {
+        "system": "kure_v1_rerank",
+        "gold_rank": 1,
+        "top3": [
+          {
+            "doc_id": "J-10",
+            "title": "2027년 경기 청년 일자리 인턴",
+            "score": 7.9175,
+            "is_gold": true
+          },
+          {
+            "doc_id": "J-12",
+            "title": "2027년 대전시 청년 인턴십",
+            "score": 7.2765,
+            "is_gold": false
+          },
+          {
+            "doc_id": "J-09",
+            "title": "2027년 서울 청년 일경험 인턴십",
+            "score": 5.0047,
+            "is_gold": false
+          }
+        ]
+      }
+    },
+    {
+      "qid": "Q-20",
+      "style": "attribute",
+      "difficulty": "hard",
+      "category": "취업·일자리",
+      "question": "3개월 인턴십인데 대상이 19~34세이고 월 200만 원, 주 30시간 근무인 곳은 어디인가요?",
+      "gold_doc_id": "J-12",
+      "gold_title": "2027년 대전시 청년 인턴십",
+      "evidence": "주 30시간",
+      "answer": "대전광역시입니다. 대전시 청년 인턴십은 19~34세를 대상으로 3개월, 주 30시간 근무, 월 200만 원을 지원합니다.",
+      "baseline": {
+        "system": "kure_v1",
+        "gold_rank": 2,
+        "top3": [
+          {
+            "doc_id": "J-09",
+            "title": "2027년 서울 청년 일경험 인턴십",
+            "score": 0.63,
+            "is_gold": false
+          },
+          {
+            "doc_id": "J-12",
+            "title": "2027년 대전시 청년 인턴십",
+            "score": 0.6164,
+            "is_gold": true
+          },
+          {
+            "doc_id": "J-10",
+            "title": "2027년 경기 청년 일자리 인턴",
+            "score": 0.595,
+            "is_gold": false
+          }
+        ]
+      },
+      "proposed": {
+        "system": "kure_v1_rerank",
+        "gold_rank": 1,
+        "top3": [
+          {
+            "doc_id": "J-12",
+            "title": "2027년 대전시 청년 인턴십",
+            "score": 8.1148,
+            "is_gold": true
+          },
+          {
+            "doc_id": "J-10",
+            "title": "2027년 경기 청년 일자리 인턴",
+            "score": 5.1852,
+            "is_gold": false
+          },
+          {
+            "doc_id": "J-09",
+            "title": "2027년 서울 청년 일경험 인턴십",
+            "score": 4.0266,
+            "is_gold": false
+          }
+        ]
+      }
+    },
+    {
+      "qid": "Q-28",
+      "style": "attribute",
+      "difficulty": "medium",
+      "category": "교육·장학",
+      "question": "소득 5구간 대학생이 국가장학금 Ⅰ유형으로 받을 수 있는 최대 금액은요?",
+      "gold_doc_id": "S-03",
+      "gold_title": "2027학년도 국가장학금 Ⅰ유형 (4~6구간)",
+      "evidence": "등록금 최대 150만원",
+      "answer": "소득구간 4~6구간은 등록금 최대 150만 원을 지원받습니다.",
+      "baseline": {
+        "system": "kure_v1",
+        "gold_rank": 2,
+        "top3": [
+          {
+            "doc_id": "S-02",
+            "title": "2027학년도 국가장학금 Ⅰ유형 (1~3구간)",
+            "score": 0.7343,
+            "is_gold": false
+          },
+          {
+            "doc_id": "S-03",
+            "title": "2027학년도 국가장학금 Ⅰ유형 (4~6구간)",
+            "score": 0.7341,
+            "is_gold": true
+          },
+          {
+            "doc_id": "S-04",
+            "title": "2027학년도 국가장학금 Ⅰ유형 (7~9구간)",
+            "score": 0.7309,
+            "is_gold": false
+          }
+        ]
+      },
+      "proposed": {
+        "system": "kure_v1_rerank",
+        "gold_rank": 1,
+        "top3": [
+          {
+            "doc_id": "S-03",
+            "title": "2027학년도 국가장학금 Ⅰ유형 (4~6구간)",
+            "score": 4.9891,
+            "is_gold": true
+          },
+          {
+            "doc_id": "S-02",
+            "title": "2027학년도 국가장학금 Ⅰ유형 (1~3구간)",
+            "score": 4.7794,
+            "is_gold": false
+          },
+          {
+            "doc_id": "S-04",
+            "title": "2027학년도 국가장학금 Ⅰ유형 (7~9구간)",
+            "score": 4.6771,
+            "is_gold": false
+          }
+        ]
+      }
+    },
+    {
+      "qid": "Q-55",
+      "style": "attribute",
+      "difficulty": "hard",
+      "category": "생활·복지",
+      "question": "청년 마음건강 심리상담을 8회까지 비대면으로 지원하는 지역은 어디인가요?",
+      "gold_doc_id": "L-15",
+      "gold_title": "2027년 경기 청년 마음건강 심리상담",
+      "evidence": "8회",
+      "answer": "경기도입니다. 경기도는 19~39세 청년에게 비대면 심리상담 8회를 무료로 지원합니다.",
+      "baseline": {
+        "system": "kure_v1",
+        "gold_rank": 2,
+        "top3": [
+          {
+            "doc_id": "L-13",
+            "title": "2027년 청년 마음건강 바우처 (전국)",
+            "score": 0.6973,
+            "is_gold": false
+          },
+          {
+            "doc_id": "L-15",
+            "title": "2027년 경기 청년 마음건강 심리상담",
+            "score": 0.6957,
+            "is_gold": true
+          },
+          {
+            "doc_id": "L-16",
+            "title": "2027년 부산시 청년 마음건강 심리상담",
+            "score": 0.6854,
+            "is_gold": false
+          }
+        ]
+      },
+      "proposed": {
+        "system": "kure_v1_rerank",
+        "gold_rank": 1,
+        "top3": [
+          {
+            "doc_id": "L-15",
+            "title": "2027년 경기 청년 마음건강 심리상담",
+            "score": 7.647,
+            "is_gold": true
+          },
+          {
+            "doc_id": "L-16",
+            "title": "2027년 부산시 청년 마음건강 심리상담",
+            "score": 3.8068,
+            "is_gold": false
+          },
+          {
+            "doc_id": "L-14",
+            "title": "2027년 서울 청년 마음건강 심리상담",
+            "score": 3.7708,
+            "is_gold": false
+          }
+        ]
+      }
+    },
+    {
+      "qid": "Q-68",
+      "style": "paraphrase_colloquial",
+      "difficulty": "medium",
+      "category": "취업·일자리",
+      "question": "서울에서 새 직장에 붙었는데, 몇 달만 버티면 보너스처럼 돈을 준대요. 석 달째랑 반년째에 각각 얼마씩 주나요? 알바처럼 짧게 일해도 되나요?",
+      "gold_doc_id": "J-05",
+      "gold_title": "2027년 서울 청년 취업성공수당",
+      "evidence": "3개월 근속 시 50만원",
+      "answer": "서울시 청년 취업성공수당은 3개월 근속 시 50만원, 6개월 근속 시 50만원(합계 100만원)을 지급합니다. 주 30시간 이상 근로자만 해당합니다(19~34세, 중위소득 100% 이하).",
+      "baseline": {
+        "system": "kure_v1",
+        "gold_rank": 2,
+        "top3": [
+          {
+            "doc_id": "J-09",
+            "title": "2027년 서울 청년 일경험 인턴십",
+            "score": 0.5669,
+            "is_gold": false
+          },
+          {
+            "doc_id": "J-05",
+            "title": "2027년 서울 청년 취업성공수당",
+            "score": 0.5544,
+            "is_gold": true
+          },
+          {
+            "doc_id": "J-11",
+            "title": "2027년 부천시 청년 시간제 인턴",
+            "score": 0.5143,
+            "is_gold": false
+          }
+        ]
+      },
+      "proposed": {
+        "system": "kure_v1_rerank",
+        "gold_rank": 1,
+        "top3": [
+          {
+            "doc_id": "J-05",
+            "title": "2027년 서울 청년 취업성공수당",
+            "score": 3.4639,
+            "is_gold": true
+          },
+          {
+            "doc_id": "J-06",
+            "title": "2027년 경기도 청년 취업성공수당",
+            "score": 0.5903,
+            "is_gold": false
+          },
+          {
+            "doc_id": "J-07",
+            "title": "2027년 부산시 청년 취업성공수당",
+            "score": 0.2225,
+            "is_gold": false
+          }
+        ]
+      }
+    }
+  ],
+  "regressed_by_reranker": [],
+  "both_wrong": [
+    {
+      "qid": "Q-32",
+      "style": "situational",
+      "difficulty": "hard",
+      "category": "교육·장학",
+      "question": "학자금대출 잔액이 2,500만 원인 대학생인데 이자 지원을 받을 수 있는 지역이 있나요?",
+      "gold_doc_id": "S-14",
+      "gold_title": "2027년 경기 학자금대출 이자 지원",
+      "evidence": "대출 잔액 3,000만원 이하",
+      "answer": "경기도입니다. 경기도는 대출 잔액 3,000만 원 이하인 19~39세 청년에게 학자금대출 이자를 최대 연 60만 원까지 지원합니다.",
+      "baseline": {
+        "system": "kure_v1",
+        "gold_rank": 3,
+        "top3": [
+          {
+            "doc_id": "S-13",
+            "title": "2027년 서울 학자금대출 이자 지원",
+            "score": 0.688,
+            "is_gold": false
+          },
+          {
+            "doc_id": "S-15",
+            "title": "2027년 부천시 학자금대출 이자 지원",
+            "score": 0.6839,
+            "is_gold": false
+          },
+          {
+            "doc_id": "S-14",
+            "title": "2027년 경기 학자금대출 이자 지원",
+            "score": 0.6785,
+            "is_gold": true
+          }
+        ]
+      },
+      "proposed": {
+        "system": "kure_v1_rerank",
+        "gold_rank": 4,
+        "top3": [
+          {
+            "doc_id": "S-13",
+            "title": "2027년 서울 학자금대출 이자 지원",
+            "score": 7.4163,
+            "is_gold": false
+          },
+          {
+            "doc_id": "S-15",
+            "title": "2027년 부천시 학자금대출 이자 지원",
+            "score": 7.3847,
+            "is_gold": false
+          },
+          {
+            "doc_id": "S-16",
+            "title": "2027년 광주 학자금대출 이자 지원",
+            "score": 6.4681,
+            "is_gold": false
+          }
+        ]
+      }
+    }
+  ],
+  "candidate_misses_kure_v1_top20": [],
+  "colloquial30_ranks": [
+    {
+      "qid": "Q-61",
+      "question": "서울에서 부모님이랑 따로 자취하는 30대인데, 소득이 하위 60% 안에 들면 한 달에 이십만 원씩 열두 달 동안 방값을 보태 준대요. 진짜인가요?",
+      "gold_doc_id": "H-01",
+      "category": "주거",
+      "gold_rank": {
+        "bm25": 1,
+        "kure_v1": 1,
+        "bm25_rerank": 1,
+        "kure_v1_rerank": 1
+      }
+    },
+    {
+      "qid": "Q-62",
+      "question": "경기도에서 전세로 사는 20대 후반인데, 나중에 집주인한테 보증금 못 받을까 봐 드는 보험 있잖아요. 그 보험료를 좀 내준다던데 최대 얼마까지 해 줘요?",
+      "gold_doc_id": "H-06",
+      "category": "주거",
+      "gold_rank": {
+        "bm25": 1,
+        "kure_v1": 1,
+        "bm25_rerank": 1,
+        "kure_v1_rerank": 1
+      }
+    },
+    {
+      "qid": "Q-63",
+      "question": "부산에 사는 30대 초반인데 전세대출 이자를 시에서 대신 내준다고요? 대출을 얼마까지 받았을 때 몇 년 동안 얼마나 보태 주나요?",
+      "gold_doc_id": "H-12",
+      "category": "주거",
+      "gold_rank": {
+        "bm25": 1,
+        "kure_v1": 1,
+        "bm25_rerank": 1,
+        "kure_v1_rerank": 1
+      }
+    },
+    {
+      "qid": "Q-64",
+      "question": "서울에서 공공이 사들인 집에 시세보다 훨씬 싸게 살 수 있다는데, 서울은 원래 가격의 몇 퍼센트 수준이고 보증금은 얼마부터얼마까지인가요?",
+      "gold_doc_id": "H-13",
+      "category": "주거",
+      "gold_rank": {
+        "bm25": 1,
+        "kure_v1": 1,
+        "bm25_rerank": 1,
+        "kure_v1_rerank": 1
+      }
+    },
+    {
+      "qid": "Q-65",
+      "question": "인천 사는데요, 공공이 사들인 집을 시세 반값 정도로 준다던데 소득이 어느 정도면 들어갈 수 있고 월세는 얼마쯤 하나요?",
+      "gold_doc_id": "H-16",
+      "category": "주거",
+      "gold_rank": {
+        "bm25": 1,
+        "kure_v1": 1,
+        "bm25_rerank": 1,
+        "kure_v1_rerank": 1
+      }
+    },
+    {
+      "qid": "Q-66",
+      "question": "경기도에 있는 대학 다니는데, 학교 근처에 아주 싼 기숙사 같은 게 있대요. 두 명이 한 방 쓰고 관리비는 따로 내야 하나요? 한 달에 얼마나 내요?",
+      "gold_doc_id": "H-18",
+      "category": "주거",
+      "gold_rank": {
+        "bm25": 1,
+        "kure_v1": 1,
+        "bm25_rerank": 1,
+        "kure_v1_rerank": 1
+      }
+    },
+    {
+      "qid": "Q-67",
+      "question": "경기도 사는 취준생인데요, 면접보러 갈 때 쓰는 버스비 같은 거 준다고 해서요. 한 번에 얼마씩, 일 년에 몇 번까지 받을 수 있나요?",
+      "gold_doc_id": "J-03",
+      "category": "취업·일자리",
+      "gold_rank": {
+        "bm25": 1,
+        "kure_v1": 1,
+        "bm25_rerank": 1,
+        "kure_v1_rerank": 1
+      }
+    },
+    {
+      "qid": "Q-68",
+      "question": "서울에서 새 직장에 붙었는데, 몇 달만 버티면 보너스처럼 돈을 준대요. 석 달째랑 반년째에 각각 얼마씩 주나요? 알바처럼 짧게 일해도 되나요?",
+      "gold_doc_id": "J-05",
+      "category": "취업·일자리",
+      "gold_rank": {
+        "bm25": 8,
+        "kure_v1": 2,
+        "bm25_rerank": 1,
+        "kure_v1_rerank": 1
+      }
+    },
+    {
+      "qid": "Q-69",
+      "question": "서울에 사는 20대 취준생인데, 회사에서 몇 달 일해 보는 인턴을 시켜 준대요. 한 달에 얼마 받고, 일주일에 몇 시간 일하나요?",
+      "gold_doc_id": "J-09",
+      "category": "취업·일자리",
+      "gold_rank": {
+        "bm25": 1,
+        "kure_v1": 1,
+        "bm25_rerank": 1,
+        "kure_v1_rerank": 1
+      }
+    },
+    {
+      "qid": "Q-70",
+      "question": "부천에 사는 30대 초반인데요, 아르바이트처럼 짧게 다니는 인턴이 있다고요? 넉 달 한다던데 한 달 월급은 얼마고 일주일에 몇 시간인가요?",
+      "gold_doc_id": "J-11",
+      "category": "취업·일자리",
+      "gold_rank": {
+        "bm25": 3,
+        "kure_v1": 1,
+        "bm25_rerank": 1,
+        "kure_v1_rerank": 1
+      }
+    },
+    {
+      "qid": "Q-71",
+      "question": "집에서 컴퓨터로만 무료 직업교육을 들을 수 있는 데가 있나요? 매달 용돈처럼 주는 돈도 있다던데 얼마고, 출석은 몇 퍼센트 넘어야 수료되나요?",
+      "gold_doc_id": "J-16",
+      "category": "취업·일자리",
+      "gold_rank": {
+        "bm25": 1,
+        "kure_v1": 1,
+        "bm25_rerank": 1,
+        "kure_v1_rerank": 1
+      }
+    },
+    {
+      "qid": "Q-72",
+      "question": "인천에서 해외 취업 준비 중인 30대인데, 토익 같은 시험 치른 돈을 돌려준대요. 한 번에 얼마까지, 일 년에 몇 번이에요?",
+      "gold_doc_id": "J-19",
+      "category": "취업·일자리",
+      "gold_rank": {
+        "bm25": 2,
+        "kure_v1": 1,
+        "bm25_rerank": 1,
+        "kure_v1_rerank": 1
+      }
+    },
+    {
+      "qid": "Q-73",
+      "question": "저소득층 대학생인데요, 학교 안 부서에서 아르바이트하면 장학금 준대요. 시급이 얼마고 일주일에 몇 시간까지 할 수 있나요?",
+      "gold_doc_id": "S-05",
+      "category": "교육·장학",
+      "gold_rank": {
+        "bm25": 1,
+        "kure_v1": 1,
+        "bm25_rerank": 1,
+        "kure_v1_rerank": 1
+      }
+    },
+    {
+      "qid": "Q-74",
+      "question": "서울에서 대학 다니는 20대 초반인데, 시에서 학비를 일 년에 한 번 통으로 준대요. 얼마 주고, 서울에 얼마나 살아야 하나요?",
+      "gold_doc_id": "S-10",
+      "category": "교육·장학",
+      "gold_rank": {
+        "bm25": 1,
+        "kure_v1": 1,
+        "bm25_rerank": 1,
+        "kure_v1_rerank": 1
+      }
+    },
+    {
+      "qid": "Q-75",
+      "question": "경기도에 산 지 꽤 된 30대 대학생인데요, 학비 말고 생활비 명목으로 매년 돈을 준다고요? 경기도에 몇 년 살아야 하고 얼마 주나요?",
+      "gold_doc_id": "S-11",
+      "category": "교육·장학",
+      "gold_rank": {
+        "bm25": 1,
+        "kure_v1": 1,
+        "bm25_rerank": 1,
+        "kure_v1_rerank": 1
+      }
+    },
+    {
+      "qid": "Q-76",
+      "question": "서울 사는 대학생인데, 학교 다니느라 빌린 돈의 이자를 대신 내준대요. 매년 최대 얼마까지 해 주고, 언제까지 신청해야 하나요?",
+      "gold_doc_id": "S-13",
+      "category": "교육·장학",
+      "gold_rank": {
+        "bm25": 1,
+        "kure_v1": 1,
+        "bm25_rerank": 1,
+        "kure_v1_rerank": 1
+      }
+    },
+    {
+      "qid": "Q-77",
+      "question": "광주에 사는 30대인데, 학자금 빚 이자를 시에서 대신 내준다고요? 빚이 얼마 이하여야 하고 매년 얼마까지 내 주나요?",
+      "gold_doc_id": "S-16",
+      "category": "교육·장학",
+      "gold_rank": {
+        "bm25": 1,
+        "kure_v1": 1,
+        "bm25_rerank": 1,
+        "kure_v1_rerank": 1
+      }
+    },
+    {
+      "qid": "Q-78",
+      "question": "부천 사는데 자격증응시료 같은 거 돌려받을 수 있대요. 한 번에 얼마까지, 일 년에 몇 번이에요?",
+      "gold_doc_id": "S-18",
+      "category": "교육·장학",
+      "gold_rank": {
+        "bm25": 4,
+        "kure_v1": 1,
+        "bm25_rerank": 1,
+        "kure_v1_rerank": 1
+      }
+    },
+    {
+      "qid": "Q-79",
+      "question": "부산에서 가게를 새로 차리려는데, 사업 시작 자금을 시에서 최대 얼마까지 준대요? 골목 가게도 해당되나요?",
+      "gold_doc_id": "C-04",
+      "category": "창업",
+      "gold_rank": {
+        "bm25": 9,
+        "kure_v1": 1,
+        "bm25_rerank": 1,
+        "kure_v1_rerank": 1
+      }
+    },
+    {
+      "qid": "Q-80",
+      "question": "서울에서 혼자 온라인으로 콘텐츠 만드는 일을 시작하려는데, 사업자등록 전이어도 신청된다고요? 돈이랑 사무실을 얼마나 무료로 쓸 수 있게 해 주나요?",
+      "gold_doc_id": "C-05",
+      "category": "창업",
+      "gold_rank": {
+        "bm25": 2,
+        "kure_v1": 1,
+        "bm25_rerank": 1,
+        "kure_v1_rerank": 1
+      }
+    },
+    {
+      "qid": "Q-81",
+      "question": "인천에서 1인 회사 하려는데, 다른 동네는 사무실을 주던데 여긴 뭘 주나요? 돈은 얼마고요?",
+      "gold_doc_id": "C-07",
+      "category": "창업",
+      "gold_rank": {
+        "bm25": 2,
+        "kure_v1": 1,
+        "bm25_rerank": 1,
+        "kure_v1_rerank": 1
+      }
+    },
+    {
+      "qid": "Q-82",
+      "question": "서울에서 창업 교육을 들으려는데, 몇 주 동안 하고 끝난 뒤에도 몇 달이나 챙겨 주나요? 수료하면 돈도 주는지 궁금해요.",
+      "gold_doc_id": "C-09",
+      "category": "창업",
+      "gold_rank": {
+        "bm25": 1,
+        "kure_v1": 1,
+        "bm25_rerank": 1,
+        "kure_v1_rerank": 1
+      }
+    },
+    {
+      "qid": "Q-83",
+      "question": "부천에서 새 제품 견본을 만드는 데 드는 비용을 지원받고 싶어요. 최대 얼마까지 해 주나요? 인증 받는 비용도 되나요?",
+      "gold_doc_id": "C-15",
+      "category": "창업",
+      "gold_rank": {
+        "bm25": 4,
+        "kure_v1": 1,
+        "bm25_rerank": 1,
+        "kure_v1_rerank": 1
+      }
+    },
+    {
+      "qid": "Q-84",
+      "question": "부산에서 작은 사무실 빌려서 일하려는데, 사무실 집세를 몇 달 동안 얼마씩 보태 주나요?",
+      "gold_doc_id": "C-20",
+      "category": "창업",
+      "gold_rank": {
+        "bm25": 1,
+        "kure_v1": 1,
+        "bm25_rerank": 1,
+        "kure_v1_rerank": 1
+      }
+    },
+    {
+      "qid": "Q-85",
+      "question": "서울 사는 30대인데요, 영화나 전시 보러 다니라고 일 년에 한 번 포인트를 준대요. 얼마 주고 어디에 쓸 수 있나요?",
+      "gold_doc_id": "L-01",
+      "category": "생활·복지",
+      "gold_rank": {
+        "bm25": 1,
+        "kure_v1": 1,
+        "bm25_rerank": 1,
+        "kure_v1_rerank": 1
+      }
+    },
+    {
+      "qid": "Q-86",
+      "question": "서울에서 지하철 타고 다니는 30대인데, 교통카드에 매달 돈을 채워 준대요. 얼마씩 주고, 몇 달에 한 번씩 신청해야 하나요?",
+      "gold_doc_id": "L-05",
+      "category": "생활·복지",
+      "gold_rank": {
+        "bm25": 10,
+        "kure_v1": 1,
+        "bm25_rerank": 1,
+        "kure_v1_rerank": 1
+      }
+    },
+    {
+      "qid": "Q-87",
+      "question": "부천에 사는 30대인데, 버스비 부담이 커서 시에서 매달 조금씩 보태 준다고요? 한 달에 얼마고, 몇 살까지 받을 수 있나요?",
+      "gold_doc_id": "L-07",
+      "category": "생활·복지",
+      "gold_rank": {
+        "bm25": 24,
+        "kure_v1": 1,
+        "bm25_rerank": 24,
+        "kure_v1_rerank": 1
+      }
+    },
+    {
+      "qid": "Q-88",
+      "question": "부천에서 정기 검진 받으러 갈 건데, 영상검사까지 싸게 해 준대요? 얼마까지 내주고 몇 살까지 대상인가요?",
+      "gold_doc_id": "L-10",
+      "category": "생활·복지",
+      "gold_rank": {
+        "bm25": 1,
+        "kure_v1": 1,
+        "bm25_rerank": 1,
+        "kure_v1_rerank": 1
+      }
+    },
+    {
+      "qid": "Q-89",
+      "question": "전국 어디서나 마음이 힘들 때 상담사랑 이야기하는 걸 무료로 열 번까지 해 준다는데 맞나요? 한 번에 몇 분 정도 하나요?",
+      "gold_doc_id": "L-13",
+      "category": "생활·복지",
+      "gold_rank": {
+        "bm25": 1,
+        "kure_v1": 1,
+        "bm25_rerank": 1,
+        "kure_v1_rerank": 1
+      }
+    },
+    {
+      "qid": "Q-90",
+      "question": "전국 어디서나 밤낮없이 인터넷이나 화상으로 하는 무료 변호사 상담이 있대요. 몇 번까지 되고, 어떻게 접수하나요?",
+      "gold_doc_id": "L-18",
+      "category": "생활·복지",
+      "gold_rank": {
+        "bm25": 1,
+        "kure_v1": 1,
+        "bm25_rerank": 1,
+        "kure_v1_rerank": 1
+      }
+    }
+  ],
+  "numeric_filter": {
+    "q32_before": {
+      "gold_rank": 4,
+      "top5": [
+        "S-13",
+        "S-15",
+        "S-16",
+        "S-14",
+        "H-12"
+      ],
+      "top5_scores": [
+        [
+          "S-13",
+          7.4163
+        ],
+        [
+          "S-15",
+          7.3847
+        ],
+        [
+          "S-16",
+          6.4681
+        ],
+        [
+          "S-14",
+          6.3391
+        ],
+        [
+          "H-12",
+          0.76
+        ]
+      ]
+    },
+    "q32_after": {
+      "gold_rank": 1,
+      "top5": [
+        "S-14",
+        "H-12",
+        "H-11",
+        "H-09",
+        "H-10"
+      ],
+      "top5_scores": [
+        [
+          "S-14",
+          6.3391
+        ],
+        [
+          "H-12",
+          0.76
+        ],
+        [
+          "H-11",
+          0.688
+        ],
+        [
+          "H-09",
+          0.5613
+        ],
+        [
+          "H-10",
+          0.4044
+        ]
+      ],
+      "filter": {
+        "query_constraints": {
+          "loan_balance_won": 25000000
+        },
+        "n_candidates": 20,
+        "n_kept": 17,
+        "n_dropped": 3,
+        "dropped": [
+          {
+            "doc_id": "S-13",
+            "reason": "loan_balance 25000000 > max 20000000",
+            "is_gold": false
+          },
+          {
+            "doc_id": "S-15",
+            "reason": "loan_balance 25000000 > max 20000000",
+            "is_gold": false
+          },
+          {
+            "doc_id": "S-16",
+            "reason": "loan_balance 25000000 > max 15000000",
+            "is_gold": false
+          }
+        ]
+      }
+    },
+    "queries_with_drops": [
+      "Q-02",
+      "Q-03",
+      "Q-04",
+      "Q-05",
+      "Q-06",
+      "Q-18",
+      "Q-32",
+      "Q-50"
+    ],
+    "per_question_log": {
+      "Q-01": {
+        "query_constraints": {
+          "age": 27,
+          "residence_months": 12
+        },
+        "n_candidates": 20,
+        "n_kept": 20,
+        "n_dropped": 0,
+        "dropped": []
+      },
+      "Q-02": {
+        "query_constraints": {
+          "age": 36,
+          "residence_months": 6
+        },
+        "n_candidates": 20,
+        "n_kept": 14,
+        "n_dropped": 6,
+        "dropped": [
+          {
+            "doc_id": "H-01",
+            "reason": "residence 6m < required 12m",
+            "is_gold": false
+          },
+          {
+            "doc_id": "H-03",
+            "reason": "age 36 not in 19~34",
+            "is_gold": false
+          },
+          {
+            "doc_id": "S-12",
+            "reason": "age 36 not in 19~29",
+            "is_gold": false
+          },
+          {
+            "doc_id": "J-15",
+            "reason": "age 36 not in 19~34",
+            "is_gold": false
+          },
+          {
+            "doc_id": "L-08",
+            "reason": "age 36 not in 19~34",
+            "is_gold": false
+          },
+          {
+            "doc_id": "J-04",
+            "reason": "age 36 not in 19~34",
+            "is_gold": false
+          }
+        ]
+      },
+      "Q-03": {
+        "query_constraints": {
+          "age": 25,
+          "residence_months": 8,
+          "income_pct": 100
+        },
+        "n_candidates": 20,
+        "n_kept": 16,
+        "n_dropped": 4,
+        "dropped": [
+          {
+            "doc_id": "H-03",
+            "reason": "residence 8m < required 12m",
+            "is_gold": false
+          },
+          {
+            "doc_id": "H-04",
+            "reason": "income 100% > max 80%",
+            "is_gold": false
+          },
+          {
+            "doc_id": "H-01",
+            "reason": "residence 8m < required 12m",
+            "is_gold": false
+          },
+          {
+            "doc_id": "S-11",
+            "reason": "residence 8m < required 24m",
+            "is_gold": false
+          }
+        ]
+      },
+      "Q-04": {
+        "query_constraints": {
+          "age": 30,
+          "deposit_won": 240000000
+        },
+        "n_candidates": 20,
+        "n_kept": 15,
+        "n_dropped": 5,
+        "dropped": [
+          {
+            "doc_id": "H-08",
+            "reason": "deposit 240000000 > max 200000000",
+            "is_gold": false
+          },
+          {
+            "doc_id": "H-03",
+            "reason": "deposit 240000000 > max 50000000",
+            "is_gold": false
+          },
+          {
+            "doc_id": "H-02",
+            "reason": "deposit 240000000 > max 50000000",
+            "is_gold": false
+          },
+          {
+            "doc_id": "H-01",
+            "reason": "deposit 240000000 > max 50000000",
+            "is_gold": false
+          },
+          {
+            "doc_id": "H-11",
+            "reason": "deposit 240000000 > max 200000000",
+            "is_gold": false
+          }
+        ]
+      },
+      "Q-05": {
+        "query_constraints": {
+          "deposit_won": 200000000
+        },
+        "n_candidates": 20,
+        "n_kept": 16,
+        "n_dropped": 4,
+        "dropped": [
+          {
+            "doc_id": "H-01",
+            "reason": "deposit 200000000 > max 50000000",
+            "is_gold": false
+          },
+          {
+            "doc_id": "H-02",
+            "reason": "deposit 200000000 > max 50000000",
+            "is_gold": false
+          },
+          {
+            "doc_id": "H-03",
+            "reason": "deposit 200000000 > max 50000000",
+            "is_gold": false
+          },
+          {
+            "doc_id": "H-04",
+            "reason": "deposit 200000000 > max 50000000",
+            "is_gold": false
+          }
+        ]
+      },
+      "Q-06": {
+        "query_constraints": {
+          "age": 28,
+          "deposit_won": 300000000
+        },
+        "n_candidates": 20,
+        "n_kept": 13,
+        "n_dropped": 7,
+        "dropped": [
+          {
+            "doc_id": "H-08",
+            "reason": "deposit 300000000 > max 200000000",
+            "is_gold": false
+          },
+          {
+            "doc_id": "H-07",
+            "reason": "deposit 300000000 > max 250000000",
+            "is_gold": false
+          },
+          {
+            "doc_id": "H-01",
+            "reason": "deposit 300000000 > max 50000000",
+            "is_gold": false
+          },
+          {
+            "doc_id": "H-12",
+            "reason": "deposit 300000000 > max 250000000",
+            "is_gold": false
+          },
+          {
+            "doc_id": "H-10",
+            "reason": "deposit 300000000 > max 250000000",
+            "is_gold": false
+          },
+          {
+            "doc_id": "H-11",
+            "reason": "deposit 300000000 > max 200000000",
+            "is_gold": false
+          },
+          {
+            "doc_id": "H-03",
+            "reason": "deposit 300000000 > max 50000000",
+            "is_gold": false
+          }
+        ]
+      },
+      "Q-15": {
+        "query_constraints": {
+          "age": 27
+        },
+        "n_candidates": 20,
+        "n_kept": 20,
+        "n_dropped": 0,
+        "dropped": []
+      },
+      "Q-18": {
+        "query_constraints": {
+          "age": 30
+        },
+        "n_candidates": 20,
+        "n_kept": 19,
+        "n_dropped": 1,
+        "dropped": [
+          {
+            "doc_id": "J-09",
+            "reason": "age 30 not in 19~29",
+            "is_gold": false
+          }
+        ]
+      },
+      "Q-32": {
+        "query_constraints": {
+          "loan_balance_won": 25000000
+        },
+        "n_candidates": 20,
+        "n_kept": 17,
+        "n_dropped": 3,
+        "dropped": [
+          {
+            "doc_id": "S-13",
+            "reason": "loan_balance 25000000 > max 20000000",
+            "is_gold": false
+          },
+          {
+            "doc_id": "S-15",
+            "reason": "loan_balance 25000000 > max 20000000",
+            "is_gold": false
+          },
+          {
+            "doc_id": "S-16",
+            "reason": "loan_balance 25000000 > max 15000000",
+            "is_gold": false
+          }
+        ]
+      },
+      "Q-34": {
+        "query_constraints": {
+          "age": 22,
+          "residence_months": 24
+        },
+        "n_candidates": 20,
+        "n_kept": 20,
+        "n_dropped": 0,
+        "dropped": []
+      },
+      "Q-46": {
+        "query_constraints": {
+          "age": 28
+        },
+        "n_candidates": 20,
+        "n_kept": 20,
+        "n_dropped": 0,
+        "dropped": []
+      },
+      "Q-50": {
+        "query_constraints": {
+          "age": 37
+        },
+        "n_candidates": 20,
+        "n_kept": 17,
+        "n_dropped": 3,
+        "dropped": [
+          {
+            "doc_id": "L-02",
+            "reason": "age 37 not in 19~34",
+            "is_gold": false
+          },
+          {
+            "doc_id": "L-04",
+            "reason": "age 37 not in 19~34",
+            "is_gold": false
+          },
+          {
+            "doc_id": "S-11",
+            "reason": "age 37 not in 19~34",
+            "is_gold": false
+          }
+        ]
+      },
+      "Q-60": {
+        "query_constraints": {
+          "age": 25
+        },
+        "n_candidates": 20,
+        "n_kept": 20,
+        "n_dropped": 0,
+        "dropped": []
+      }
+    }
+  },
+  "latency_grid": [
+    {
+      "config_id": "fp32_top20_b20",
+      "precision": "fp32",
+      "top_k": 20,
+      "batch_size": 20,
+      "candidate_recall_at_k": 1.0,
+      "metrics_all90": {
+        "recall@1": 0.9889,
+        "recall@3": 0.9889,
+        "recall@5": 1.0,
+        "mrr@5": 0.9917,
+        "ndcg@5": 0.9937
+      },
+      "metrics_existing60": {
+        "recall@1": 0.9833,
+        "recall@3": 0.9833,
+        "recall@5": 1.0,
+        "mrr@5": 0.9875,
+        "ndcg@5": 0.9905
+      },
+      "metrics_colloquial30": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr@5": 1.0,
+        "ndcg@5": 1.0
+      },
+      "rerank_latency_ms": {
+        "mean_ms": 741.92,
+        "median_ms": 739.88,
+        "p95_ms": 805.41,
+        "total_ms": 66772.9
+      },
+      "total_latency_mean_ms": 761.37,
+      "pairs_per_second": 27.0,
+      "speedup_rerank_only_vs_fp32_top20_b20": 1.0,
+      "speedup_total_vs_fp32_top20_b20": 1.0
+    },
+    {
+      "config_id": "fp32_top20_b8",
+      "precision": "fp32",
+      "top_k": 20,
+      "batch_size": 8,
+      "candidate_recall_at_k": 1.0,
+      "metrics_all90": {
+        "recall@1": 0.9889,
+        "recall@3": 0.9889,
+        "recall@5": 1.0,
+        "mrr@5": 0.9917,
+        "ndcg@5": 0.9937
+      },
+      "metrics_existing60": {
+        "recall@1": 0.9833,
+        "recall@3": 0.9833,
+        "recall@5": 1.0,
+        "mrr@5": 0.9875,
+        "ndcg@5": 0.9905
+      },
+      "metrics_colloquial30": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr@5": 1.0,
+        "ndcg@5": 1.0
+      },
+      "rerank_latency_ms": {
+        "mean_ms": 722.87,
+        "median_ms": 726.06,
+        "p95_ms": 788.46,
+        "total_ms": 65058.7
+      },
+      "total_latency_mean_ms": 742.32,
+      "pairs_per_second": 27.7,
+      "speedup_rerank_only_vs_fp32_top20_b20": 1.0,
+      "speedup_total_vs_fp32_top20_b20": 1.0
+    },
+    {
+      "config_id": "fp16_top20_b20",
+      "precision": "fp16",
+      "top_k": 20,
+      "batch_size": 20,
+      "candidate_recall_at_k": 1.0,
+      "metrics_all90": {
+        "recall@1": 0.9889,
+        "recall@3": 0.9889,
+        "recall@5": 1.0,
+        "mrr@5": 0.9917,
+        "ndcg@5": 0.9937
+      },
+      "metrics_existing60": {
+        "recall@1": 0.9833,
+        "recall@3": 0.9833,
+        "recall@5": 1.0,
+        "mrr@5": 0.9875,
+        "ndcg@5": 0.9905
+      },
+      "metrics_colloquial30": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr@5": 1.0,
+        "ndcg@5": 1.0
+      },
+      "rerank_latency_ms": {
+        "mean_ms": 212.89,
+        "median_ms": 214.81,
+        "p95_ms": 224.21,
+        "total_ms": 19159.9
+      },
+      "total_latency_mean_ms": 232.34,
+      "pairs_per_second": 93.9,
+      "speedup_rerank_only_vs_fp32_top20_b20": 3.5,
+      "speedup_total_vs_fp32_top20_b20": 3.3
+    },
+    {
+      "config_id": "fp16_top20_b8",
+      "precision": "fp16",
+      "top_k": 20,
+      "batch_size": 8,
+      "candidate_recall_at_k": 1.0,
+      "metrics_all90": {
+        "recall@1": 0.9889,
+        "recall@3": 0.9889,
+        "recall@5": 1.0,
+        "mrr@5": 0.9917,
+        "ndcg@5": 0.9937
+      },
+      "metrics_existing60": {
+        "recall@1": 0.9833,
+        "recall@3": 0.9833,
+        "recall@5": 1.0,
+        "mrr@5": 0.9875,
+        "ndcg@5": 0.9905
+      },
+      "metrics_colloquial30": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr@5": 1.0,
+        "ndcg@5": 1.0
+      },
+      "rerank_latency_ms": {
+        "mean_ms": 214.97,
+        "median_ms": 214.79,
+        "p95_ms": 233.64,
+        "total_ms": 19347.3
+      },
+      "total_latency_mean_ms": 234.42,
+      "pairs_per_second": 93.0,
+      "speedup_rerank_only_vs_fp32_top20_b20": 3.5,
+      "speedup_total_vs_fp32_top20_b20": 3.2
+    },
+    {
+      "config_id": "fp32_top10_b10",
+      "precision": "fp32",
+      "top_k": 10,
+      "batch_size": 10,
+      "candidate_recall_at_k": 1.0,
+      "metrics_all90": {
+        "recall@1": 0.9889,
+        "recall@3": 0.9889,
+        "recall@5": 1.0,
+        "mrr@5": 0.9917,
+        "ndcg@5": 0.9937
+      },
+      "metrics_existing60": {
+        "recall@1": 0.9833,
+        "recall@3": 0.9833,
+        "recall@5": 1.0,
+        "mrr@5": 0.9875,
+        "ndcg@5": 0.9905
+      },
+      "metrics_colloquial30": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr@5": 1.0,
+        "ndcg@5": 1.0
+      },
+      "rerank_latency_ms": {
+        "mean_ms": 366.77,
+        "median_ms": 365.43,
+        "p95_ms": 403.6,
+        "total_ms": 33009.4
+      },
+      "total_latency_mean_ms": 386.22,
+      "pairs_per_second": 27.3,
+      "speedup_rerank_only_vs_fp32_top20_b20": 2.0,
+      "speedup_total_vs_fp32_top20_b20": 2.0
+    },
+    {
+      "config_id": "fp32_top10_b8",
+      "precision": "fp32",
+      "top_k": 10,
+      "batch_size": 8,
+      "candidate_recall_at_k": 1.0,
+      "metrics_all90": {
+        "recall@1": 0.9889,
+        "recall@3": 0.9889,
+        "recall@5": 1.0,
+        "mrr@5": 0.9917,
+        "ndcg@5": 0.9937
+      },
+      "metrics_existing60": {
+        "recall@1": 0.9833,
+        "recall@3": 0.9833,
+        "recall@5": 1.0,
+        "mrr@5": 0.9875,
+        "ndcg@5": 0.9905
+      },
+      "metrics_colloquial30": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr@5": 1.0,
+        "ndcg@5": 1.0
+      },
+      "rerank_latency_ms": {
+        "mean_ms": 361.05,
+        "median_ms": 364.57,
+        "p95_ms": 403.61,
+        "total_ms": 32494.7
+      },
+      "total_latency_mean_ms": 380.5,
+      "pairs_per_second": 27.7,
+      "speedup_rerank_only_vs_fp32_top20_b20": 2.1,
+      "speedup_total_vs_fp32_top20_b20": 2.0
+    },
+    {
+      "config_id": "fp16_top10_b10",
+      "precision": "fp16",
+      "top_k": 10,
+      "batch_size": 10,
+      "candidate_recall_at_k": 1.0,
+      "metrics_all90": {
+        "recall@1": 0.9889,
+        "recall@3": 0.9889,
+        "recall@5": 1.0,
+        "mrr@5": 0.9917,
+        "ndcg@5": 0.9937
+      },
+      "metrics_existing60": {
+        "recall@1": 0.9833,
+        "recall@3": 0.9833,
+        "recall@5": 1.0,
+        "mrr@5": 0.9875,
+        "ndcg@5": 0.9905
+      },
+      "metrics_colloquial30": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr@5": 1.0,
+        "ndcg@5": 1.0
+      },
+      "rerank_latency_ms": {
+        "mean_ms": 108.17,
+        "median_ms": 109.51,
+        "p95_ms": 117.22,
+        "total_ms": 9734.9
+      },
+      "total_latency_mean_ms": 127.62,
+      "pairs_per_second": 92.5,
+      "speedup_rerank_only_vs_fp32_top20_b20": 6.9,
+      "speedup_total_vs_fp32_top20_b20": 6.0
+    },
+    {
+      "config_id": "fp16_top10_b8",
+      "precision": "fp16",
+      "top_k": 10,
+      "batch_size": 8,
+      "candidate_recall_at_k": 1.0,
+      "metrics_all90": {
+        "recall@1": 0.9889,
+        "recall@3": 0.9889,
+        "recall@5": 1.0,
+        "mrr@5": 0.9917,
+        "ndcg@5": 0.9937
+      },
+      "metrics_existing60": {
+        "recall@1": 0.9833,
+        "recall@3": 0.9833,
+        "recall@5": 1.0,
+        "mrr@5": 0.9875,
+        "ndcg@5": 0.9905
+      },
+      "metrics_colloquial30": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr@5": 1.0,
+        "ndcg@5": 1.0
+      },
+      "rerank_latency_ms": {
+        "mean_ms": 112.67,
+        "median_ms": 113.72,
+        "p95_ms": 122.31,
+        "total_ms": 10140.4
+      },
+      "total_latency_mean_ms": 132.12,
+      "pairs_per_second": 88.8,
+      "speedup_rerank_only_vs_fp32_top20_b20": 6.6,
+      "speedup_total_vs_fp32_top20_b20": 5.8
+    },
+    {
+      "config_id": "fp32_top5_b5",
+      "precision": "fp32",
+      "top_k": 5,
+      "batch_size": 5,
+      "candidate_recall_at_k": 1.0,
+      "metrics_all90": {
+        "recall@1": 0.9889,
+        "recall@3": 0.9889,
+        "recall@5": 1.0,
+        "mrr@5": 0.9917,
+        "ndcg@5": 0.9937
+      },
+      "metrics_existing60": {
+        "recall@1": 0.9833,
+        "recall@3": 0.9833,
+        "recall@5": 1.0,
+        "mrr@5": 0.9875,
+        "ndcg@5": 0.9905
+      },
+      "metrics_colloquial30": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr@5": 1.0,
+        "ndcg@5": 1.0
+      },
+      "rerank_latency_ms": {
+        "mean_ms": 176.84,
+        "median_ms": 181.58,
+        "p95_ms": 203.78,
+        "total_ms": 15915.7
+      },
+      "total_latency_mean_ms": 196.29,
+      "pairs_per_second": 28.3,
+      "speedup_rerank_only_vs_fp32_top20_b20": 4.2,
+      "speedup_total_vs_fp32_top20_b20": 3.9
+    },
+    {
+      "config_id": "fp16_top5_b5",
+      "precision": "fp16",
+      "top_k": 5,
+      "batch_size": 5,
+      "candidate_recall_at_k": 1.0,
+      "metrics_all90": {
+        "recall@1": 0.9889,
+        "recall@3": 0.9889,
+        "recall@5": 1.0,
+        "mrr@5": 0.9917,
+        "ndcg@5": 0.9937
+      },
+      "metrics_existing60": {
+        "recall@1": 0.9833,
+        "recall@3": 0.9833,
+        "recall@5": 1.0,
+        "mrr@5": 0.9875,
+        "ndcg@5": 0.9905
+      },
+      "metrics_colloquial30": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr@5": 1.0,
+        "ndcg@5": 1.0
+      },
+      "rerank_latency_ms": {
+        "mean_ms": 54.76,
+        "median_ms": 56.05,
+        "p95_ms": 61.13,
+        "total_ms": 4928.8
+      },
+      "total_latency_mean_ms": 74.21,
+      "pairs_per_second": 91.3,
+      "speedup_rerank_only_vs_fp32_top20_b20": 13.5,
+      "speedup_total_vs_fp32_top20_b20": 10.3
+    }
+  ]
+}
