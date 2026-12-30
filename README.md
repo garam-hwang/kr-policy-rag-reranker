@@ -30,7 +30,7 @@
 | 보강 1 | `전체 90 / 기존 60 / 구어체 30` × `BM25 · KURE-v1 · BM25+RR · KURE-v1+RR` 분리 보고 (§6.2~6.4) |
 | 보강 2 | 리랭커 지연 최적화 그리드: `fp32 vs fp16(autocast)` × `Top-20/10/5` × `배치(한 번에 vs 8개씩)` 10개 설정 + 후보 단계 `Recall@5/10/20` 표 (§6.5) |
 | 보강 3 | Q-32 숫자 부등호 추론 실패 → 정규식/메타데이터 **숫자 자격 필터** 프로토타입 — **Q-32 실패 분석 후 만든 사후 적합(post-hoc) · 별도 held-out 검증 전 / 공개 후 과제 · 5개 수작업 정규식 한계**, 숫자 조건 질의 13건 전/후 (§6.6) |
-| 실행 환경 | Kaggle Private 노트북 `gureumsanchaek/kr-policy-rag-reranker-t4` · **Version 3 of 3 · Successful** · Runtime **10m 35s · GPU T4 x2** (실제 사용 1장) · 노트북 내부 계측 614.9초 |
+| 실행 환경 | Kaggle Public 노트북 `gureumsanchaek/kr-policy-rag-reranker-t4` · **Version 3 of 3 · Successful** · Runtime **10m 35s · GPU T4 x2** (실제 사용 1장) · 노트북 내부 계측 614.9초 |
 | 산출물 (V3) | `out/metrics_v3.json`, `out/predictions_v3.json`, `out/examples_v3.json`, `out/run_log_v3.txt`, `out/results_chart_v3.png`, `out/kaggle_v3_success_0_active_events.png` |
 | 이전 버전 | V2 산출물·노트북 빌더·60문항 파일은 `out/superseded_v2/`에 백업, V1은 `out/superseded_v1/`에 보관 |
 
@@ -308,15 +308,16 @@ V2는 60문항에서 "Top-20 + Cross-encoder 리랭커가 Bi-encoder 단독보�
 6. **숫자 필터의 범위 — 사후 적합(post-hoc) · 별도 held-out 검증 전 / 공개 후 과제**: 합성 문서 서식에 맞춘 정규식 프로토타입(5개 개념)이며, 부등호·범위·예외를 문자열 패턴으로만 다룹니다. Q-32 실패를 본 뒤 만든 필터를 같은 90문항에서 재평가한 것이라 held-out 평가가 아니며, 필터가 본 적 없는 숫자 조건 문항을 새로 만들어 재측정하는 **별도 held-out 검증은 공개 후 과제**로 남겼습니다. 실서비스에서는 자격 조건을 구조화 메타데이터로 뽑는 단계(수동 태깅·LLM 추출·검증)와 결합해야 하고, 필터의 오탐(정답 제거)을 막는 회귀 테스트(이번에 한 gold 미제거 assert)가 필수입니다.
 7. **튜닝 없음**: 리랭커 후보 수·최대 길이·모델은 V2와 동일하게 두었고 하이브리드(BM25+임베딩 RRF)나 가중치 튜닝은 하지 않았습니다. 정답 라벨은 합성 데이터 작성자 1인의 gold 1건 기준이며 사람 평가자 간 일치도는 측정하지 않았습니다.
 
-## 9. 실행 상태 (Kaggle, Private)
+## 9. 실행 상태 (Kaggle Public · GitHub Public)
 
-- 노트북: **https://www.kaggle.com/code/gureumsanchaek/kr-policy-rag-reranker-t4** — **Private**
+- 노트북: **https://www.kaggle.com/code/gureumsanchaek/kr-policy-rag-reranker-t4** — **Public** (Version 3 of 3 그대로 보존, 재실행 없음)
+- GitHub 저장소: **https://github.com/garam-hwang/kr-policy-rag-reranker** — **Public** · MIT License · 파일 14개
 - **Version 3 of 3 · Successful** · Runtime **10m 35s · GPU T4 x2** (보이는 GPU 1장 `Tesla T4 14.56 GB`, `CUDA_VISIBLE_DEVICES=0`만 사용) · 커널 로그 `635.3 second run - successful` · 노트북 내부 계측 614.9초
-- **Active Events: 0 Active Events** — 실행 종료 후 GPU 세션 없음 (스크린샷: `out/kaggle_v3_success_0_active_events.png` — Private·Version 3 of 3·Successful·0 Active Events 표시)
+- **Active Events: 0 Active Events** — 실행 종료 후 GPU 세션 없음 (스크린샷: `out/kaggle_v3_success_0_active_events.png` — 실행 직후 Private 시점의 Version 3 of 3·Successful·0 Active Events 표시, `out/kaggle_v3_public_verified.png` — Public 전환 후 Public 표시)
 - GPU 쿼터: 작업 전 **1.21h 사용 / 28.79h 남음** → 후 **1.39h 사용 / 28.61h 남음** (V3 사용 약 0.18h = 648초; 총 30h/주, 리셋 2027-01-02 UTC). 남은 시간 약 28.6h.
 - 실행 원본: 커널 로그 `out/batch_v3/kr-policy-rag-reranker-t4.log`, Kaggle 출력 원본 `out/batch_v3/out/`, `out/batch_v3/data/`.
 - **버전 이력**: V1(50문항, 천장 효과) → V2(60문항 재설계, `out/superseded_v1/`) → **V3(90문항 = 기존 60 + 구어체 30, 지연 최적화, 숫자 필터, `out/superseded_v2/`에 V2 산출물 백업)**. 이 README의 모든 수치는 Version 3 기준입니다.
-- **Public 전환·GitHub 업로드는 하지 않았습니다**(검수 후 결정).
+- **공개 상태**: Kaggle 노트북 **Public**(Version 3 보존) · GitHub 저장소 **Public**(MIT, 공개 커밋 `9100b91`). 공개 전 `check_privacy.py` 재실행 결과 **개인정보 0건(PASS)**.
 
 ## 10. 파일 목록 (`work/kr-policy-rag-portfolio/`)
 
@@ -342,9 +343,9 @@ data/
   dataset_stats_v3.json          V3 분포·부분집합·해시 통계
 
 notebook/
-  kr_policy_rag_reranker_t4.ipynb  Kaggle에 올린 V3 노트북 (Private, Version 3으로 실행)
+  kr_policy_rag_reranker_t4.ipynb  Kaggle에 올린 V3 노트북 (Public, Version 3 그대로 보존)
   build_main_v3.py               V3 노트북 빌더
-  kernel-metadata.json           Private, GPU Tesla T4, internet on
+  kernel-metadata.json           GPU Tesla T4, internet on (업로드 당시 is_private: true — Public 전환은 Kaggle 웹 UI에서 완료)
 
 out/
   metrics_v3.json                V3 전체 지표 (부분집합별·그리드·숫자필터·비교·V2 재현성·환경·라이선스)
@@ -352,7 +353,7 @@ out/
   examples_v3.json               V3 예시 (리랭커가 고친 문항, Q-32 필터 전/후, 구어체 30 순위표, 지연 그리드)
   results_chart_v3.png           V3 비교 그래프 (정확도·구어체 비교·지연시간 Pareto)
   run_log_v3.txt                 V3 노트북 콘솔 요약
-  kaggle_v3_success_0_active_events.png  Private·Version 3·Successful·0 Active Events 스크린샷
+  kaggle_v3_success_0_active_events.png  Version 3·Successful·0 Active Events 스크린샷 (실행 직후)
   batch_v3/                      V3 Kaggle 원본 출력·커널 로그
   metrics.json / predictions.json / examples.json / run_log.txt / results_chart.png / kaggle_v2_success_0_active_events.png / batch/   (V2 산출물, 보존)
   superseded_v2/                 V2 산출물·노트북·빌더·60문항 백업
@@ -363,4 +364,4 @@ out/
 
 - `check_privacy.py`가 산출물 전체(노트북·데이터·README·JSON·로그·스크립트)에서 이름·전화번호·생일·이메일·주소·소셜 핸들 같은 식별자 패턴을 검색해 `privacy_check.json`에 기록합니다. 결과: **0건(PASS)**.
 - 합성 문서에 나오는 기관명·연락처(`02-000-0001 (가상)` 등)와 사업명, 구어체 질문에 나오는 생활 표현은 모두 가상이며, Kaggle 계정 핸들(`gureumsanchaek`)은 노트북 주소에만 쓰인 공개 프로젝트 식별자입니다.
-- 노트북은 **Private** 상태로 유지했고 GitHub 업로드·Public 전환은 하지 않았습니다. 공개 여부는 검수 후 결정합니다.
+- 노트북은 Kaggle **Public**(Version 3 보존), 코드·데이터는 GitHub **Public** 저장소 **https://github.com/garam-hwang/kr-policy-rag-reranker**(MIT)로 공개 완료했습니다. 공개 전 `check_privacy.py` 재실행으로 **0건(PASS)**을 확인했습니다.
